@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Legal</title>
+<meta name="description" content="Blog profesional de Jonathan Elías Pérez Fulcar sobre anticorrupción, lavado de activos, inteligencia artificial en la justicia y economía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal y sobrio: un jurista que escribe para colegas y ciudadanos
+   IDEA un estante de tomos encuadernados, como una colección jurídica; cada tomo es una línea temática del blog
+   PICTURE el estante dibujado con lomos en azul marino, blanco y un acento rojo; al pulsar un tomo se filtran los artículos
+   COLOUR blanco puro, azul marino #0f2340 dominante, azul pizarra de apoyo, rojo #c8102e solo en lo que importa
+   TYPE Newsreader para títulos, Inter para el texto
+   LAYOUT portátil: banda marina con título arriba y estante a todo el ancho debajo; teléfono: título, estante desplazable, artículos */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1524);
+--ink:light-dark(#121a26,#e9eef5);
+--muted:light-dark(#4d5869,#a7b3c4);
+--navy:#0f2340;
+--navy2:light-dark(#1d3a63,#2a4c7c);
+--rule:light-dark(#dfe4ea,#22344d);
+--panel:light-dark(#f3f5f8,#101f33);
+--red:light-dark(#c8102e,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+/* barra superior */
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1f}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand b{color:#ff5a6e;font-weight:600}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px;color:#dbe3ee}
+.top nav a:hover,.top nav a:focus-visible{background:#ffffff1a;color:#fff;outline:none}
+/* portada */
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.role{font-size:18px;color:#c9d4e3;margin:18px 0 0}
+.lede{font-size:17px;color:#e6ecf4;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.solid{background:#fff;color:var(--navy)}
+.btn.line{border-color:#ffffff66;color:#fff;background:transparent}
+.btn:focus-visible{outline:3px solid #ff5a6e;outline-offset:2px}
+/* estante */
+.shelf{margin-top:clamp(32px,4vw,52px);position:relative}
+.books{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:0 2px;scrollbar-width:none}
+.books::-webkit-scrollbar{display:none}
+.book{flex:0 0 auto;width:clamp(58px,7.2vw,86px);border:0;border-radius:4px 4px 0 0;cursor:pointer;color:#fff;font:600 15px Inter,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative;transition:translate .25s ease;box-shadow:inset -6px 0 0 #00000026,inset 3px 0 0 #ffffff26}
+.book::before,.book::after{content:"";position:absolute;left:10%;right:10%;height:2px;background:#ffffff55}
+.book::before{top:14px}.book::after{bottom:14px}
+.book small{font:500 13px Inter,sans-serif;opacity:.8}
+.book:hover{translate:0 -8px}
+.book[aria-pressed=true]{translate:0 -16px;box-shadow:inset -6px 0 0 #00000026,inset 3px 0 0 #ffffff26,0 0 0 3px #ff5a6e}
+.book:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.plank{height:16px;background:linear-gradient(#e9edf2,#b8c2cf);border-radius:2px}
+.shadow{height:10px;background:linear-gradient(#00000040,transparent)}
+.shelf-note{font-size:14px;color:#c9d4e3;margin:14px 0 0}
+/* aviso */
+.notice{border-left:4px solid var(--red);background:var(--panel);padding:16px 20px;border-radius:0 6px 6px 0;font-size:15px;max-width:none}
+.notice strong{display:block;margin-bottom:4px}
+/* artículos */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{color:var(--muted);margin:8px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
+.post{border-bottom:1px solid var(--rule);padding:24px 0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:8px}
+.tag{color:var(--red);font-weight:600}
+.post p{color:var(--muted);margin:10px 0 0}
+.post details{margin-top:12px}
+.post summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none;color:var(--navy2)}
+:root[data-theme=dark] .post summary{color:#9fc0ec}
+.post summary::after{content:" →";margin-left:4px}
+.post details[open] summary::after{content:" ↑"}
+.post details div{padding:4px 0 4px 16px;border-left:2px solid var(--rule);font-size:16px;color:var(--ink)}
+.sample{font-size:13px;color:var(--muted);margin:16px 0 0}
+.empty{padding:32px 0;color:var(--muted);display:none}
+/* jurisprudencia */
+.juris{background:var(--navy);color:#fff}
+.juris h2,.juris h3{color:#fff}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.jl{color:#d3dce8;margin:14px 0 24px}
+.jform{background:#fff;color:#121a26;border-radius:8px;padding:clamp(18px,2.5vw,28px);gap:18px}
+.jform input{background:#fff;color:#121a26;border-color:#b9c2ce}
+.src{border:0;padding:0;margin:0;display:grid;gap:8px}
+.src legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid #d5dbe3;border-radius:6px;cursor:pointer;font-weight:500}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0f2340}
+.opt small{display:block;font-weight:400;color:#4d5869;font-size:14px}
+.opt:has(input:checked){border-color:#0f2340;box-shadow:inset 0 0 0 1px #0f2340;background:#f3f5f8}
+.jgo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.jform .btn.go{background:#0f2340;color:#fff}
+.hint{font-size:14px;color:#4d5869}
+.ph{margin-bottom:14px}
+.portals{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff33}
+.portals li{border-bottom:1px solid #ffffff33}
+.portals a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;text-decoration:none;min-height:44px}
+.portals a:hover b,.portals a:focus-visible b{text-decoration:underline}
+.portals a:focus-visible{outline:3px solid #ff5a6e;outline-offset:2px}
+.portals b{font-weight:600}
+.portals span{grid-column:1;color:#c9d4e3;font-size:14px}
+.portals i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:#ff8a98}
+/* sobre mí */
+.alt{background:var(--panel)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about h2{margin-bottom:20px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.facts li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px}
+.facts li span:first-child{font-weight:600;color:var(--muted);font-size:15px}
+/* ponencias */
+.talks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.talk{border-top:4px solid var(--navy2);padding-top:18px}
+.talk:first-child{border-top-color:var(--red)}
+.when{font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1;white-space:nowrap}
+.where{font-size:15px;color:var(--muted);margin:6px 0 12px}
+.teach{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:36px}
+.teach div{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;font-size:15px}
+.teach b{display:block;font-size:16px;margin-bottom:4px}
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid light-dark(#b9c2ce,#35496a);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);border-color:var(--red)}
+.btn.go{background:var(--navy);color:#fff;justify-self:start}
+:root[data-theme=dark] .btn.go{background:#fff;color:var(--navy)}
+#ok{display:none;padding:14px 16px;border-radius:6px;background:var(--panel);border:1px solid var(--rule)}
+/* pie */
+footer{background:var(--navy);color:#dbe3ee;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+footer p{max-width:none}
+footer .legal{border-top:1px solid #ffffff26;margin-top:28px;padding-top:18px;font-size:14px;color:#b8c5d6;grid-column:1/-1}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.talks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.jgrid,.posts,.about,.contact,footer .wrap{grid-template-columns:minmax(0,1fr)}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Jonathan<b>Legal</b></a>
+    <nav aria-label="Principal">
+      <a href="#articulos">Artículos</a>
+      <a href="#jurisprudencia">Jurisprudencia</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#ponencias">Ponencias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Jonathan Elías Pérez Fulcar</h1>
+      <p class="role">Procurador Fiscal · Docente universitario</p>
+    </div>
+    <div>
+      <p class="lede">Escribo sobre persecución de la corrupción administrativa, lavado de activos, inteligencia artificial aplicada a la justicia y el análisis económico del derecho, desde la experiencia práctica y el aula.</p>
+      <div class="cta">
+        <a class="btn solid" href="#articulos">Leer los artículos</a>
+        <a class="btn line" href="#contacto">Contactar</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap shelf">
+    <div class="books" id="books" role="group" aria-label="Temas del blog"></div>
+    <div class="plank"></div>
+    <div class="shadow"></div>
+    <p class="shelf-note">Cada tomo es un tema del blog.</p>
+  </div>
+</section>
+
+<section class="band" id="articulos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Artículos</h2>
+        <p id="count"></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+    </div>
+    <div class="posts" id="posts"></div>
+    <p class="empty" id="empty">Próximamente. Los primeros artículos se publicarán en breve.</p>
+  </div>
+</section>
+
+<section class="band juris" id="jurisprudencia">
+  <div class="wrap">
+    <div class="jgrid">
+      <div>
+        <h2>Buscador de jurisprudencia</h2>
+        <p class="jl">Consulte sentencias y doctrina directamente en las fuentes oficiales dominicanas. La búsqueda se hace en el portal de cada institución; este sitio no guarda lo que usted busca.</p>
+        <form id="jform" class="jform" novalidate>
+          <label for="j-q">Término, número de sentencia o expediente
+            <input id="j-q" type="search" placeholder="Ej.: lavado de activos, TC/0635/26, debido proceso" autocomplete="off">
+          </label>
+          <fieldset class="src" id="j-src">
+            <legend>Buscar en</legend>
+          </fieldset>
+          <div class="jgo">
+            <a class="btn go" id="j-link" href="#" target="_blank" rel="noopener">Buscar</a>
+            <span id="j-hint" class="hint" role="status"></span>
+          </div>
+        </form>
+      </div>
+      <div>
+        <h3 class="ph">Portales oficiales</h3>
+        <ul class="portals" id="portals"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy Procurador Fiscal en la Procuraduría Especializada de Persecución de la Corrupción Administrativa (PEPCA), de la Procuraduría General de la República Dominicana. Mi trabajo se centra en la investigación de delitos financieros y de corrupción.</p>
+      <p>Enseño Derecho Constitucional, Derecho Penal, Derecho Procesal Penal, Criminología y Microeconomía en la Universidad Católica Santo Domingo y en la Academia Nacional de la Policía, y curso el Grado en Economía en la UCSD.</p>
+      <p class="notice"><strong>Aviso</strong>Las opiniones expresadas en este sitio son estrictamente personales y no representan la posición de la Procuraduría General de la República ni de ninguna otra institución con la que esté vinculado. Este sitio no se pronuncia sobre casos en curso.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Cargo</span><span>Procurador Fiscal, PEPCA</span></li>
+      <li><span>Formación</span><span>Licenciado en Derecho, con especialización en Derecho Penal, Procesal Penal, Constitucional, Tributario y técnicas de investigación criminal</span></li>
+      <li><span>En curso</span><span>Grado en Economía, Universidad Católica Santo Domingo</span></li>
+      <li><span>Especialización</span><span>Investigación de delitos financieros y recuperación de activos, Academia Latinoamericana de la OCDE, Buenos Aires (2025)</span></li>
+      <li><span>IA</span><span>Inteligencia artificial generativa para el servicio público, AcademiaBID (2026)</span></li>
+      <li><span>Docencia</span><span>Docente autor del Taller FIGC-020 de la Escuela Nacional de la Judicatura sobre IA aplicada a los órganos de apoyo operativo</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ponencias">
+  <div class="wrap">
+    <h2>Ponencias y representación</h2>
+    <div class="talks">
+      <article class="talk">
+        <div class="when">Oct 2026</div>
+        <p class="where">Quito, Ecuador · Banco Mundial y UNODC</p>
+        <h3>Cooperación interinstitucional contra la corrupción y los delitos tributarios</h3>
+      </article>
+      <article class="talk">
+        <div class="when">Sep 2026</div>
+        <p class="where">Washington, D.C. · OEA</p>
+        <h3>Delegado de la República Dominicana en la 46.ª Reunión del Comité de Expertos del MESICIC</h3>
+      </article>
+      <article class="talk">
+        <div class="when">May 2026</div>
+        <p class="where">Lima, Perú · SIDF 2026</p>
+        <h3>Tendencias contra el lavado de activos, Seminario Interamericano sobre Investigación de Delitos Financieros</h3>
+      </article>
+    </div>
+    <div class="teach">
+      <div><b>Universidad Católica Santo Domingo</b>Derecho Constitucional, Penal, Procesal Penal, Criminología y Microeconomía</div>
+      <div><b>Academia Nacional de la Policía</b>Formación en Derecho Penal y Procesal Penal</div>
+      <div><b>Escuela Nacional de la Judicatura</b>Taller FIGC-020 sobre IA en los órganos de apoyo</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <h2>Contacto</h2>
+      <p>Para invitaciones a conferencias, docencia, entrevistas o colaboraciones académicas.</p>
+      <p style="color:var(--muted);font-size:15px">No se reciben por esta vía denuncias ni consultas sobre casos. Para ello, acuda a los canales oficiales de la Procuraduría General de la República.</p>
+    </div>
+    <div class="notice" style="align-self:start"><strong>Formulario en preparación</strong>El formulario de contacto estará disponible próximamente.</div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio" style="color:#fff">Jonathan<b>Legal</b></a>
+      <p style="margin-top:10px">Derecho, anticorrupción, justicia y economía. Santo Domingo, República Dominicana.</p>
+    </div>
+    <nav aria-label="Pie" style="display:flex;gap:16px;flex-wrap:wrap;align-content:start">
+      <a href="#articulos">Artículos</a><a href="#jurisprudencia">Jurisprudencia</a><a href="#sobre-mi">Sobre mí</a><a href="#ponencias">Ponencias</a><a href="#contacto">Contacto</a>
+    </nav>
+    <p class="legal">Las opiniones publicadas en jonathanlegal.do son personales y no institucionales; no representan a la Procuraduría General de la República Dominicana ni a ninguna otra entidad. El contenido es informativo y no constituye asesoría legal. © 2026 Jonathan Elías Pérez Fulcar.</p>
+  </div>
+</footer>
+
+<script>
+{
+const topics=[
+  {id:"anti",name:"Anticorrupción",color:"#0f2340",h:250},
+  {id:"lav",name:"Lavado de activos",color:"#c8102e",h:280},
+  {id:"ia",name:"IA y justicia",color:"#1d3a63",h:230},
+  {id:"proc",name:"Proceso penal",color:"#2f5288",h:265},
+  {id:"eco",name:"Economía y derecho",color:"#3d4a5c",h:245}
+];
+const posts=[];
+let active="all";
+const $=id=>document.getElementById(id);
+const name=id=>topics.find(x=>x.id===id).name;
+const n=id=>posts.filter(p=>p.t===id).length;
+function render(){
+  $("books").innerHTML=topics.map(x=>`<button class="book" style="background:${x.color};height:${x.h}px" data-t="${x.id}" aria-pressed="${active===x.id}"><span>${x.name}</span>${n(x.id)?`<small>${n(x.id)}</small>`:""}</button>`).join("");
+  $("chips").innerHTML=[{id:"all",name:"Todos"}].concat(topics).map(x=>`<button class="chip" data-t="${x.id}" aria-pressed="${active===x.id}">${x.name}</button>`).join("");
+  const list=posts.filter(p=>active==="all"||p.t===active);
+  $("posts").innerHTML=list.map(p=>`<article class="post"><div class="meta"><span class="tag">${name(p.t)}</span><span>${p.d}</span><span>${p.m} min de lectura</span></div><h3>${p.title}</h3><p>${p.ex}</p><details><summary>Leer extracto</summary><div>${p.body}</div></details></article>`).join("");
+  $("empty").style.display=list.length?"none":"block";
+  $("count").textContent=!posts.length?"Temas: "+topics.map(x=>x.name).join(", ")+".":active==="all"?`${posts.length} artículos en ${topics.length} temas`:`${list.length} ${list.length===1?"artículo":"artículos"} en ${name(active)}`;
+}
+function pick(t,scroll){active=(active===t&&t!=="all")?"all":t;render();if(scroll)$("articulos").scrollIntoView({block:"start"});}
+$("books").addEventListener("click",e=>{const b=e.target.closest(".book");if(b)pick(b.dataset.t,true);});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)pick(b.dataset.t,false);});
+
+render();
+
+/* buscador de jurisprudencia */
+const TC="https://www.tribunalconstitucional.gob.do/consultas/secretar%C3%ADa/sentencias/";
+const sources=[
+  {id:"tc",name:"Tribunal Constitucional",note:"Sentencias del TC; abre los resultados directamente",url:q=>q?TC+"?searchString="+encodeURIComponent(q):TC,direct:true},
+  {id:"scj",name:"Suprema Corte de Justicia",note:"Buscador de sentencias del Poder Judicial",url:()=>"https://poderjudicial.gob.do/consultas/resultado-busqueda-sentencias/"},
+  {id:"enj",name:"Biblioteca Virtual de la ENJ",note:"Jurisprudencia, legislación y doctrina",url:()=>"https://biblioteca.enj.org/"}
+];
+const portals=[
+  {name:"Poder Judicial",note:"Portal oficial de la República Dominicana",url:"https://poderjudicial.gob.do/"},
+  {name:"Consultas del Poder Judicial",note:"SCJ, Tribunal Superior Administrativo, boletines y resoluciones",url:"https://poderjudicial.gob.do/consultas/"},
+  {name:"Principales sentencias de la SCJ",note:"Compendios anuales de la Secretaría General",url:"https://poderjudicial.gob.do/suprema-corte-de-justicia/secretaria-general/principales-sentencias/"},
+  {name:"Tribunal Constitucional",note:"Sentencias, extractos y rol de audiencias",url:"https://www.tribunalconstitucional.gob.do/"},
+  {name:"Escuela Nacional de la Judicatura",note:"Formación, publicaciones y actividades",url:"https://enj.org/"},
+  {name:"Biblioteca Virtual de la ENJ",note:"Repertorio gratuito de jurisprudencia y doctrina",url:"https://biblioteca.enj.org/"}
+];
+$("j-src").insertAdjacentHTML("beforeend",sources.map((s,i)=>`<label class="opt"><input type="radio" name="jsrc" value="${s.id}" ${i===0?"checked":""}><span>${s.name}<small>${s.note}</small></span></label>`).join(""));
+$("portals").innerHTML=portals.map(p=>`<li><a href="${p.url}" target="_blank" rel="noopener"><b>${p.name}</b><span>${p.note}</span><i aria-hidden="true">↗</i></a></li>`).join("");
+function jsync(){
+  const q=$("j-q").value.trim();
+  const s=sources.find(x=>x.id===document.querySelector("input[name=jsrc]:checked").value);
+  const l=$("j-link");
+  l.href=s.url(q);
+  l.textContent="Buscar en "+(s.id==="enj"?"la ENJ":s.id==="tc"?"el TC":"la SCJ");
+  $("j-hint").textContent=s.direct?"":(q?"Se copiará su término para pegarlo en el buscador oficial.":"Se abrirá el buscador oficial.");
+}
+$("jform").addEventListener("input",jsync);
+$("jform").addEventListener("change",jsync);
+$("jform").addEventListener("submit",e=>{e.preventDefault();$("j-link").click();});
+$("j-link").addEventListener("click",async()=>{
+  const q=$("j-q").value.trim();
+  const s=document.querySelector("input[name=jsrc]:checked").value;
+  if(q&&s!=="tc"){try{await navigator.clipboard.writeText(q);$("j-hint").textContent="Término copiado. Péguelo en el buscador que se abrió.";}catch(err){$("j-hint").textContent="Escriba su término en el buscador que se abrió.";}}
+});
+jsync();
+}
+</script>
+</body>
+</html>
