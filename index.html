@@ -133,6 +133,11 @@ p{margin:0 0 1em;max-width:68ch}
 .teach{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:36px}
 .teach div{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;font-size:15px}
 .teach b{display:block;font-size:16px;margin-bottom:4px}
+.more{margin-top:36px;display:grid;gap:12px}
+.more ul{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--rule)}
+.more li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.more li b{white-space:nowrap;color:var(--muted);font-weight:600}
+@media(max-width:600px){.more li{grid-template-columns:minmax(0,1fr);gap:2px}.more li b:empty{display:none}}
 /* contacto */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
 form{display:grid;gap:16px}
@@ -175,7 +180,7 @@ footer .legal{border-top:1px solid #ffffff26;margin-top:28px;padding-top:18px;fo
       <p class="role">Procurador Fiscal · Docente universitario</p>
     </div>
     <div>
-      <p class="lede">Escribo sobre persecución de la corrupción administrativa, lavado de activos, inteligencia artificial aplicada a la justicia y el análisis económico del derecho, desde la experiencia práctica y el aula.</p>
+      <p class="lede">Escribo sobre corrupción administrativa, lavado de activos, delitos financieros, derecho penal e inteligencia artificial aplicada a la justicia, desde la experiencia en el Ministerio Público y en el aula.</p>
       <div class="cta">
         <a class="btn solid" href="#articulos">Leer los artículos</a>
         <a class="btn line" href="#contacto">Contactar</a>
@@ -235,45 +240,67 @@ footer .legal{border-top:1px solid #ffffff26;margin-top:28px;padding-top:18px;fo
   <div class="wrap about">
     <div>
       <h2>Sobre mí</h2>
-      <p>Soy Procurador Fiscal en la Procuraduría Especializada de Persecución de la Corrupción Administrativa (PEPCA), de la Procuraduría General de la República Dominicana. Mi trabajo se centra en la investigación de delitos financieros y de corrupción.</p>
-      <p>Enseño Derecho Constitucional, Derecho Penal, Derecho Procesal Penal, Criminología y Microeconomía en la Universidad Católica Santo Domingo y en la Academia Nacional de la Policía, y curso el Grado en Economía en la UCSD.</p>
+      <p>Soy abogado egresado con honores summa cum laude de la Universidad Católica Santo Domingo (UCSD) y miembro de carrera del Ministerio Público, con más de 9 años de experiencia en investigación y litigación de delitos financieros, corrupción administrativa y criminalidad de alto perfil.</p>
+      <p>Actualmente soy Procurador Fiscal ante la Procuraduría Especializada de Persecución de la Corrupción Administrativa (PEPCA). Cuento con formación especializada en análisis e investigación criminal, ciencias penales, liderazgo organizacional y herramientas tecnológicas de análisis de datos (IBM i2 Analyst's Notebook, R, Python). Soy docente universitario a nivel de grado y posgrado.</p>
       <p class="notice"><strong>Aviso</strong>Las opiniones expresadas en este sitio son estrictamente personales y no representan la posición de la Procuraduría General de la República ni de ninguna otra institución con la que esté vinculado. Este sitio no se pronuncia sobre casos en curso.</p>
     </div>
     <ul class="facts">
-      <li><span>Cargo</span><span>Procurador Fiscal, PEPCA</span></li>
-      <li><span>Formación</span><span>Licenciado en Derecho, con especialización en Derecho Penal, Procesal Penal, Constitucional, Tributario y técnicas de investigación criminal</span></li>
-      <li><span>En curso</span><span>Grado en Economía, Universidad Católica Santo Domingo</span></li>
-      <li><span>Especialización</span><span>Investigación de delitos financieros y recuperación de activos, Academia Latinoamericana de la OCDE, Buenos Aires (2025)</span></li>
-      <li><span>IA</span><span>Inteligencia artificial generativa para el servicio público, AcademiaBID (2026)</span></li>
-      <li><span>Docencia</span><span>Docente autor del Taller FIGC-020 de la Escuela Nacional de la Judicatura sobre IA aplicada a los órganos de apoyo operativo</span></li>
+      <li><span>Cargo actual</span><span>Procurador Fiscal, PEPCA (septiembre 2020 – presente)</span></li>
+      <li><span>Experiencia previa</span><span>Fiscalía Ordinaria de Santo Domingo (2017 – 2020): director interino del departamento de litigación final, litigante ante los tribunales colegiados y encargado del departamento de delitos especiales y falsificaciones</span></li>
+      <li><span>Grado</span><span>Licenciatura en Derecho, honor summa cum laude, UCSD</span></li>
+      <li><span>Posgrado</span><span>Máster Oficial en Análisis e Investigación Criminal, UDIMA · Maestría en Ciencias Penales, UASD · Especialidad en Derecho Procesal Administrativo, IES ENMP</span></li>
+      <li><span>En curso</span><span>Maestría en Derecho Tributario y Procesal Tributario, UASD (etapa de tesis) · Licenciatura en Economía, mención Gestión Financiera, UCSD</span></li>
+      <li><span>Formación internacional</span><span>OECD International Academy for Tax Crime Investigation – Guardia di Finanza (Roma, 2024) · World Bank Group (2024) · ILEA San Salvador – DEA (2022) · El PACCTO 2.0 (Lima, 2026) · National Crime Agency y Basel Institute on Governance (Panamá, 2026)</span></li>
+      <li><span>Idiomas</span><span>Español nativo · Inglés B1</span></li>
     </ul>
   </div>
 </section>
 
 <section class="band" id="ponencias">
   <div class="wrap">
-    <h2>Ponencias y representación</h2>
+    <h2>Ponencias y publicaciones</h2>
     <div class="talks">
       <article class="talk">
         <div class="when">Oct 2026</div>
-        <p class="where">Quito, Ecuador · Banco Mundial y UNODC</p>
-        <h3>Cooperación interinstitucional contra la corrupción y los delitos tributarios</h3>
+        <p class="where">Quito, Ecuador · UNODC Anti-Corruption Hub</p>
+        <h3>Cooperación interinstitucional para la prevención y detección de la corrupción</h3>
       </article>
       <article class="talk">
         <div class="when">Sep 2026</div>
-        <p class="where">Washington, D.C. · OEA</p>
-        <h3>Delegado de la República Dominicana en la 46.ª Reunión del Comité de Expertos del MESICIC</h3>
+        <p class="where">46.ª reunión del Comité de Expertos del MESICIC · OEA</p>
+        <h3>Prevención y combate contra la corrupción y su relación con los delitos cibernéticos</h3>
       </article>
       <article class="talk">
-        <div class="when">May 2026</div>
-        <p class="where">Lima, Perú · SIDF 2026</p>
-        <h3>Tendencias contra el lavado de activos, Seminario Interamericano sobre Investigación de Delitos Financieros</h3>
+        <div class="when">Ago 2026</div>
+        <p class="where">Foro de Contrataciones Públicas · Santo Domingo</p>
+        <h3>Régimen administrativo sancionador en las contrataciones públicas</h3>
       </article>
     </div>
-    <div class="teach">
-      <div><b>Universidad Católica Santo Domingo</b>Derecho Constitucional, Penal, Procesal Penal, Criminología y Microeconomía</div>
-      <div><b>Academia Nacional de la Policía</b>Formación en Derecho Penal y Procesal Penal</div>
-      <div><b>Escuela Nacional de la Judicatura</b>Taller FIGC-020 sobre IA en los órganos de apoyo</div>
+    <div class="more">
+      <h3>Otras participaciones</h3>
+      <ul>
+        <li><b>Jun 2026</b><span>Inteligencia Artificial, Ética y Futuro Profesional. UAPA.</span></li>
+        <li><b>May 2026</b><span>Tendencias y retos en la lucha contra el blanqueo de capitales. Congreso de la Asociación Latinoamericana de Investigadores de Fraudes y Delitos Financieros (ALIFC).</span></li>
+        <li><b>Oct 2025</b><span>Deber de reserva e intercambio de información de las Unidades de Inteligencia Financiera. UAF-RD.</span></li>
+        <li><b>Oct 2025</b><span>Principios, cambios y desafíos del Nuevo Código Penal (Ley 74-25). UNPHU – ENJ.</span></li>
+        <li><b>Sep 2025</b><span>EWG 16: Intercambio de información. Santiago de Chile.</span></li>
+        <li><b></b><span>Recuperación de activos: retos actuales en los procesos. World Compliance Forum RD, FELADE – UAF – Universidad para la Paz.</span></li>
+        <li><b></b><span>La reforma del Código Procesal Penal en perspectiva: efectividad y garantías. ENJ – UNIBE.</span></li>
+        <li><b></b><span>El impacto de la inteligencia artificial en el ejercicio del derecho. UAPA.</span></li>
+      </ul>
+      <h3>Publicaciones</h3>
+      <ul>
+        <li><b>2025</b><span>Justicia 4.0: El futuro del derecho penal en la era de la inteligencia artificial. Revista científica Juristemas, UAPA, vol. 9, núm. 9.</span></li>
+        <li><b></b><span>Comentarios a los artículos del Código Penal dominicano, Ley 74-25, que fueron modificados por la Ley 44-26. Publicación independiente.</span></li>
+      </ul>
+    </div>
+    <h3 style="margin-top:40px">Docencia</h3>
+    <div class="teach" style="margin-top:14px">
+      <div><b>Escuela Nacional de la Judicatura</b>Código Penal y Procesal Penal</div>
+      <div><b>Escuela Nacional del Ministerio Público</b>Derecho Penal en el programa de aspirantes a fiscalizadores y diplomados de actualización del sistema penal y procesal penal</div>
+      <div><b>Instituto Policial de Educación Superior (IPES)</b>Posgrado y capacitación continua: Derecho Constitucional, Sistema de Justicia y Derecho Penal, Leyes Especiales, Criminología y tratamiento del lugar del hecho</div>
+      <div><b>Universidad Federico Henríquez y Carvajal (UFHEC)</b>Derecho Constitucional y Procesal Constitucional, Teoría General del Derecho, Derecho Procesal Penal, Derecho Penal Especial</div>
+      <div><b>Universidad Abierta para Adultos (UAPA)</b>Curso Final de Grado e Informática Jurídica</div>
     </div>
   </div>
 </section>
