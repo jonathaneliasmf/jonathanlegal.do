@@ -3,7 +3,7 @@
 Sitio estático en GitHub Pages (rama `main`). Portada: `index.html`; artículos en `articulos/<slug>.html`; imágenes en `img/`.
 
 ## Cada artículo nuevo debe llevar SIEMPRE
-- Botones para compartir: `<div class="share"></div>` debajo de la firma y otro al final, más `<script src="/js/share.js" defer></script>` antes de `</body>`.
+- Botones para compartir: `<div class="share"></div>` solo debajo de la firma (no al final del texto), más `<script src="/js/share.js" defer></script>` antes de `</body>`.
 - Vista previa en redes: `link rel="canonical"`, `og:type=article`, `og:site_name`, `og:locale=es_DO`, `og:title`, `og:description`, `og:url`, `og:image` (PNG 1200×630, URL absoluta), `og:image:alt`, `twitter:card=summary_large_image`.
 - Una imagen original del tema en `img/<slug>.png` (1200×630), usada en el artículo, en `og:image` y como `img` de la tarjeta en la portada.
 - El aviso de que las opiniones son personales y no institucionales.
