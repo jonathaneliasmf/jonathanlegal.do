@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrupción, ceteris paribus: el sesgo de la variable omitida · Jonathan Legal</title>
+<meta name="description" content="Una lectura econométrica de la persecución de la corrupción en la República Dominicana: el ceteris paribus, la variable omitida y la doble moral.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Corrupción, ceteris paribus: el sesgo de la variable omitida">
+<meta property="og:description" content="Una lectura econométrica de la persecución de la corrupción en la República Dominicana: el ceteris paribus, la variable omitida y la doble moral.">
+<meta property="og:url" content="https://jonathanlegal.do/articulos/corrupcion-ceteris-paribus.html">
+<link rel="canonical" href="https://jonathanlegal.do/articulos/corrupcion-ceteris-paribus.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1524);
+--ink:light-dark(#121a26,#e9eef5);
+--muted:light-dark(#4d5869,#a7b3c4);
+--navy:#0f2340;
+--navy2:light-dark(#1d3a63,#9fc0ec);
+--rule:light-dark(#dfe4ea,#22344d);
+--panel:light-dark(#f3f5f8,#101f33);
+--red:light-dark(#c8102e,#ff5a6e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.top .wrap{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600;text-decoration:none}
+.brand b{color:#ff5a6e;font-weight:600}
+.top nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px;color:#dbe3ee}
+.top nav a:hover,.top nav a:focus-visible{background:#ffffff1a;color:#fff;outline:none}
+.head{background:var(--navy);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(28px,4vw,48px)}
+.head .in,article{max-width:720px;margin:0 auto}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9d4e3;margin-bottom:14px}
+.meta .tag{color:#ff5a6e;font-weight:600}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08}
+.by{margin:18px 0 0;color:#e6ecf4;font-style:italic}
+article{padding:clamp(32px,5vw,56px) max(5vw,16px)}
+article p{font-size:18px;line-height:1.75;margin:0 0 1.2em}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:1.6em 0 .6em}
+.notice{border-left:4px solid var(--red);background:var(--panel);padding:16px 20px;border-radius:0 6px 6px 0;font-size:15px;margin-top:40px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--navy2);text-decoration:none;margin-top:24px}
+.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+footer{border-top:1px solid var(--rule);padding:24px max(5vw,16px);font-size:14px;color:var(--muted)}
+footer p{max-width:720px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Jonathan<b>Legal</b></a>
+    <nav aria-label="Principal"><a href="/#articulos">Artículos</a><a href="/#sobre-mi">Sobre mí</a><a href="/#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<header class="head">
+  <div class="in">
+    <div class="meta"><span class="tag">Anticorrupción</span><span>6 de diciembre de 2026</span><span>5 min de lectura</span></div>
+    <h1>Corrupción, ceteris paribus: el sesgo de la variable omitida</h1>
+    <p class="by">Por Jonathan Elías Pérez Fulcar</p>
+  </div>
+</header>
+
+<main>
+<article>
+<p>En mis clases de econometría hemos dedicado buena parte del tiempo a los modelos de regresión. La idea, despojada de fórmulas, es sencilla: queremos saber cuánto cambia una cosa cuando cambia otra. Cuánto sube el salario por cada año adicional de estudio, por ejemplo. Para responder con honestidad, el economista recurre a una expresión latina que aparece en casi todas las páginas del manual: <em>ceteris paribus</em>, "manteniendo todo lo demás constante". Es decir, aislar el efecto de una sola variable como si el resto del mundo se quedara quieto mientras la observamos.</p>
+
+<p>El problema, y aquí empieza la lección que más me ha servido fuera del aula, surge cuando el modelo deja fuera algo importante. Si estudio el efecto de la educación sobre el salario, pero olvido que las personas con más estudios suelen venir de familias con más contactos, le atribuiré a la educación un mérito que en parte pertenece a otra cosa. Eso es lo que los econometristas llaman <strong>sesgo de variable omitida</strong>: el coeficiente que calculamos no miente por mala fe, sino porque carga con el peso de un factor que nadie incluyó en la ecuación. El resultado parece preciso, tiene decimales y errores estándar, pero está equivocado.</p>
+
+<p>Desde mi otra trinchera, la de la persecución de la corrupción administrativa, no puedo dejar de ver esa misma ecuación.</p>
+
+<h2>El modelo que todos queremos creer</h2>
+
+<p>El discurso público suele plantear la lucha contra la corrupción como una regresión simple: más expedientes, más imputaciones y más condenas equivalen a menos corrupción. La variable dependiente sería la integridad del Estado; la independiente, el esfuerzo del Ministerio Público. <em>Ceteris paribus</em>, cada caso bien llevado debería reducir la probabilidad de que el próximo funcionario meta la mano.</p>
+
+<p>Y hay señales de que algo se mueve. En el Índice de Percepción de la Corrupción 2025 de Transparencia Internacional, la República Dominicana alcanzó 37 puntos sobre 100, frente a los 28 de 2020, y subió al puesto 99 de 182. Es su mejor resultado con la metodología actual. Pero cualquier estudiante de primer semestre sabe que una tendencia no es una relación causal, y que 37 sigue por debajo del promedio de 42 de las Américas. Celebrar el coeficiente sin revisar los supuestos es precisamente el error que la econometría enseña a evitar.</p>
+
+<h2>La variable que nadie incluye</h2>
+
+<p>La variable omitida en la persecución de la corrupción dominicana tiene nombre: la doble moral.</p>
+
+<p>Es la sociedad que exige cárcel para el funcionario del partido contrario y pide comprensión para el propio. La que condena el soborno en la televisión y lo practica en la ventanilla para "agilizar" un trámite. La que llama "vivo" al que se enriqueció en un cargo y "tonto" al que salió tan pobre como entró. La que reclama castigo ejemplar en abstracto, pero vota, aplaude y vuelve a abrir las puertas a quien ya fue señalado.</p>
+
+<p>Mientras esa variable quede fuera del modelo, cualquier estimación del efecto de la persecución penal estará sesgada. Le pediremos al fiscal que explique un fenómeno cuya causa principal está escondida en el término de error: en la cultura, en los incentivos, en lo que toleramos.</p>
+
+<p>Hay un segundo problema técnico, quizá más incómodo. En econometría hablamos de <strong>endogeneidad</strong> cuando la variable que usamos para explicar está, a su vez, determinada por aquello que intentamos explicar. En materia de corrupción, ocurre cuando quienes diseñan las leyes, aprueban los presupuestos de los órganos de control y designan a quienes deben fiscalizar pueden ser, eventualmente, objeto de esa misma fiscalización. El esfuerzo persecutor no es una variable exógena que cae del cielo: depende de recursos, normas y voluntades que la propia clase política administra.</p>
+
+<p>Por eso la independencia del Ministerio Público no es una consigna. Es, en lenguaje técnico, la condición para que el estimador sea consistente.</p>
+
+<p>Un tercer supuesto que solemos dar por cumplido es la <strong>homocedasticidad</strong>: que la varianza del error sea igual para todas las observaciones. Traducido a la vida pública: que la ley se aplique con la misma intensidad a todos. Cuando la respuesta del sistema varía según el apellido, la cuenta bancaria o la afiliación política, el modelo pierde eficiencia y, sobre todo, pierde legitimidad. Y cada vez que la sociedad percibe esa diferencia, aunque no siempre sea real, el costo esperado de corromperse baja para quienes se creen del lado protegido.</p>
+
+<h2>Un R² que no depende solo del fiscal</h2>
+
+<p>Ningún econometrista serio pretende que su modelo explique el cien por ciento de la variación. El R², esa medida de cuánto explica nuestra ecuación, rara vez es perfecto. Lo mismo ocurre con la persecución penal: es necesaria, pero no suficiente. Explica una parte. El resto depende de controles preventivos, de compras públicas transparentes, de partidos que depuren sus listas antes que los tribunales, de medios que investiguen y de ciudadanos que dejen de premiar al que "resolvió".</p>
+
+<p>El fiscal no puede mantener todo lo demás constante. Esa es la ficción del <em>ceteris paribus</em>: en la realidad, mientras se instruye un expediente, la política se mueve, la opinión cambia y las presiones aumentan. Lo que sí podemos hacer, como sociedad, es incluir la variable que hemos omitido por comodidad. Mirarnos en la ecuación.</p>
+
+<p>Porque la corrupción no se reduce solo con más casos. Se reduce cuando el costo social de ser corrupto deja de depender de quién es el corrupto. Hasta entonces, cualquier resultado que celebremos llevará un sesgo, y ese error lo pagaremos todos.</p>
+
+<p class="notice">Las opiniones expresadas en este artículo son estrictamente personales y no representan la posición de la Procuraduría General de la República ni de ninguna otra institución.</p>
+
+<a class="back" href="/#articulos">← Volver a los artículos</a>
+</article>
+</main>
+
+<footer><p>© 2026 Jonathan Elías Pérez Fulcar · jonathanlegal.do</p></footer>
+
+</body>
+</html>

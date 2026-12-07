@@ -90,6 +90,10 @@ p{margin:0 0 1em;max-width:68ch}
 .post summary::after{content:" →";margin-left:4px}
 .post details[open] summary::after{content:" ↑"}
 .post details div{padding:4px 0 4px 16px;border-left:2px solid var(--rule);font-size:16px;color:var(--ink)}
+.post .more{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:600;font-size:15px;color:var(--navy2);text-decoration:none}
+:root[data-theme=dark] .post .more{color:#9fc0ec}
+.post .more::after{content:" →";margin-left:4px}
+.post .more:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sample{font-size:13px;color:var(--muted);margin:16px 0 0}
 .empty{padding:32px 0;color:var(--muted);display:none}
 /* jurisprudencia */
@@ -338,7 +342,9 @@ const topics=[
   {id:"proc",name:"Proceso penal",color:"#2f5288",h:265},
   {id:"eco",name:"Economía y derecho",color:"#3d4a5c",h:245}
 ];
-const posts=[];
+const posts=[
+  {t:"anti",d:"6 de diciembre de 2026",m:5,title:"Corrupción, ceteris paribus: el sesgo de la variable omitida",ex:"Una lectura econométrica de la persecución de la corrupción en la República Dominicana: qué significa mantener todo lo demás constante y por qué la doble moral es la variable que nadie incluye en el modelo.",url:"articulos/corrupcion-ceteris-paribus.html"}
+];
 let active="all";
 const $=id=>document.getElementById(id);
 const name=id=>topics.find(x=>x.id===id).name;
@@ -347,9 +353,9 @@ function render(){
   $("books").innerHTML=topics.map(x=>`<button class="book" style="background:${x.color};height:${x.h}px" data-t="${x.id}" aria-pressed="${active===x.id}"><span>${x.name}</span>${n(x.id)?`<small>${n(x.id)}</small>`:""}</button>`).join("");
   $("chips").innerHTML=[{id:"all",name:"Todos"}].concat(topics).map(x=>`<button class="chip" data-t="${x.id}" aria-pressed="${active===x.id}">${x.name}</button>`).join("");
   const list=posts.filter(p=>active==="all"||p.t===active);
-  $("posts").innerHTML=list.map(p=>`<article class="post"><div class="meta"><span class="tag">${name(p.t)}</span><span>${p.d}</span><span>${p.m} min de lectura</span></div><h3>${p.title}</h3><p>${p.ex}</p><details><summary>Leer extracto</summary><div>${p.body}</div></details></article>`).join("");
+  $("posts").innerHTML=list.map(p=>`<article class="post"><div class="meta"><span class="tag">${name(p.t)}</span><span>${p.d}</span><span>${p.m} min de lectura</span></div><h3>${p.title}</h3><p>${p.ex}</p>${p.url?`<a class="more" href="${p.url}">Leer artículo completo</a>`:`<details><summary>Leer extracto</summary><div>${p.body}</div></details>`}</article>`).join("");
   $("empty").style.display=list.length?"none":"block";
-  $("count").textContent=!posts.length?"Temas: "+topics.map(x=>x.name).join(", ")+".":active==="all"?`${posts.length} artículos en ${topics.length} temas`:`${list.length} ${list.length===1?"artículo":"artículos"} en ${name(active)}`;
+  $("count").textContent=!posts.length?"Temas: "+topics.map(x=>x.name).join(", ")+".":active==="all"?`${posts.length} ${posts.length===1?"artículo":"artículos"} en ${topics.length} temas`:`${list.length} ${list.length===1?"artículo":"artículos"} en ${name(active)}`;
 }
 function pick(t,scroll){active=(active===t&&t!=="all")?"all":t;render();if(scroll)$("articulos").scrollIntoView({block:"start"});}
 $("books").addEventListener("click",e=>{const b=e.target.closest(".book");if(b)pick(b.dataset.t,true);});
