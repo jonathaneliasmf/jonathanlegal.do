@@ -9,6 +9,10 @@
 <meta property="og:title" content="Corrupción, ceteris paribus: el sesgo de la variable omitida">
 <meta property="og:description" content="Una lectura econométrica de la persecución de la corrupción en la República Dominicana: el ceteris paribus, la variable omitida y la doble moral.">
 <meta property="og:url" content="https://jonathanlegal.do/articulos/corrupcion-ceteris-paribus.html">
+<meta property="og:image" content="https://jonathanlegal.do/img/ceteris-paribus.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jonathanlegal.do/articulos/corrupcion-ceteris-paribus.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +46,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.08}
 article{padding:clamp(32px,5vw,56px) max(5vw,16px)}
 article p{font-size:18px;line-height:1.75;margin:0 0 1.2em}
 article h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:1.6em 0 .6em}
+.fig{margin:0 0 32px}.fig img{display:block;width:100%;height:auto;border-radius:6px}.fig figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .notice{border-left:4px solid var(--red);background:var(--panel);padding:16px 20px;border-radius:0 6px 6px 0;font-size:15px;margin-top:40px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--navy2);text-decoration:none;margin-top:24px}
 .back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -68,6 +73,8 @@ footer p{max-width:720px;margin:0 auto}
 
 <main>
 <article>
+<figure class="fig"><img src="../img/ceteris-paribus.png" width="1200" height="630" alt="Gráfico de regresión: la recta estimada sin la variable omitida (doble moral) exagera el efecto de la persecución penal sobre la integridad pública, frente al efecto real, más plano."><figcaption>Cuando se omite una variable relevante, la recta estimada atribuye a la persecución penal un efecto mayor que el real.</figcaption></figure>
+
 <p>En mis clases de econometría hemos dedicado buena parte del tiempo a los modelos de regresión. La idea, despojada de fórmulas, es sencilla: queremos saber cuánto cambia una cosa cuando cambia otra. Cuánto sube el salario por cada año adicional de estudio, por ejemplo. Para responder con honestidad, el economista recurre a una expresión latina que aparece en casi todas las páginas del manual: <em>ceteris paribus</em>, "manteniendo todo lo demás constante". Es decir, aislar el efecto de una sola variable como si el resto del mundo se quedara quieto mientras la observamos.</p>
 
 <p>El problema, y aquí empieza la lección que más me ha servido fuera del aula, surge cuando el modelo deja fuera algo importante. Si estudio el efecto de la educación sobre el salario, pero olvido que las personas con más estudios suelen venir de familias con más contactos, le atribuiré a la educación un mérito que en parte pertenece a otra cosa. Eso es lo que los econometristas llaman <strong>sesgo de variable omitida</strong>: el coeficiente que calculamos no miente por mala fe, sino porque carga con el peso de un factor que nadie incluyó en la ecuación. El resultado parece preciso, tiene decimales y errores estándar, pero está equivocado.</p>
